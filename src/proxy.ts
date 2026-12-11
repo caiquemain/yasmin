@@ -4,8 +4,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Permite acesso livre aos arquivos essenciais do PWA e à API pública do calendário
-  const publicPaths = ['/manifest.webmanifest', '/sw.js', '/icon', '/apple-icon', '/api/calendar'];
+  // Permite acesso livre aos arquivos essenciais do PWA, API pública do calendário, healthcheck e cron autenticado por CRON_SECRET
+  const publicPaths = ['/manifest.webmanifest', '/sw.js', '/icon', '/apple-icon', '/api/calendar', '/api/health', '/api/cron'];
   if (publicPaths.some(path => pathname.startsWith(path))) {
     return NextResponse.next();
   }
